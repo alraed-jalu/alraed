@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقرير المالي الدوري — محل الملابس</title>
+    <!-- تحميل Tailwind CSS للتصميم العصري المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo من Google Fonts لوضوح الأرقام والنصوص العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        emerald: {
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* تنسيق الأرقام لتكون متساوية العرض وواضحة محاسبياً */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* إزالة أسهم الزيادة والنقصان من حقول الأرقام لمظهر أنظف */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        /* وضع العرض الرسمي (View Mode) يخفي حدود الإدخال ويحولها لنصوص ثابتة */
+        body.view-mode .no-view {
+            display: none !important;
+        }
+
+        body.view-mode input.editable-field,
+        body.view-mode select.editable-field,
+        body.view-mode textarea.editable-field {
+            border-color: transparent !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            padding-right: 0 !important;
+            padding-left: 0 !important;
+            pointer-events: none;
+            resize: none;
+        }
+
+        /* تنسيقات الطباعة وحفظ PDF */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print, .no-view {
+                display: none !important;
+            }
+            .report-container {
+                box-shadow: none !important;
+                border: none !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            input.editable-field,
+            select.editable-field,
+            textarea.editable-field {
+                border-color: transparent !important;
+                background-color: transparent !important;
+                box-shadow: none !important;
+                padding-right: 0 !important;
+                padding-left: 0 !important;
+                resize: none;
+            }
+            .page-break-inside-avoid {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:px-6 lg:px-8">
+
+    <!-- شريط الأدوات العلوي (يختفي عند الطباعة أو وضع العرض) -->
+    <div class="max-w-5xl mx-auto mb-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 text-white font-bold text-lg">
+                    📊
+                </span>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-800">لوحة إعداد التقرير المحاسبي</h2>
+                    <p class="text-xs text-slate-500">يتم حفظ البيانات تلقائياً في متصفحك</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- زر التبديل بين وضع الإدخال ووضع العرض للمدير -->
+                <button id="toggleViewBtn" onclick="toggleViewMode()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-white hover:bg-slate-700 transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    <span id="toggleViewText">معاينة التقرير الرسمي</span>
+                </button>
+
+                <!-- زر الطباعة / PDF -->
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>طباعة / حفظ PDF</span>
+                </button>
+
+                <!-- قائمة خيارات البيانات -->
+                <div class="relative inline-block">
+                    <button onclick="toggleDataMenu()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+                        <span>خيارات البيانات</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="dataMenu" class="hidden absolute left-0 mt-2 w-52 bg-white rounded-xl shadow-lg border border-slate-200 py-1.5 z-50">
+                        <button onclick="loadSampleData(); toggleDataMenu();" class="w-full text-right px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                            <span>✨</span> تعبئة بيانات تجريبية للمعاينة
+                        </button>
+                        <button onclick="exportJSON(); toggleDataMenu();" class="w-full text-right px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                            <span>📥</span> تصدير نسخة احتياطية (JSON)
+                        </button>
+                        <label class="w-full text-right px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer">
+                            <span>📤</span> استيراد ملف بيانات (JSON)
+                            <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event); toggleDataMenu();">
+                        </label>
+                        <hr class="my-1 border-slate-100">
+                        <button onclick="openResetModal(); toggleDataMenu();" class="w-full text-right px-4 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 flex items-center gap-2">
+                            <span>🗑️</span> تصفير الحقول لتقرير جديد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة تنبيه / إشعار مخصص -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">تم الحفظ بنجاح</span>
+    </div>
+
+    <!-- نافذة تأكيد تصفير البيانات (بديل آمن لـ confirm) -->
+    <div id="resetModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">بدء تقرير مالي جديد</h3>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                هل أنت متأكد من تصفير جميع الأرقام والحقول الحالية؟ يُنصح بتصدير نسخة JSON أولاً إذا كنت ترغب في الاحتفاظ بهذا التقرير.
+            </p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                    إلغاء
+                </button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition">
+                    نعم، تصفير الحقول
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ورقة التقرير المالي الرئيسية -->
+    <main class="max-w-5xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 lg:p-10 report-container">
+        
+        <!-- 1. رأس التقرير (Header) -->
+        <header class="border-b-2 border-slate-900 pb-6 mb-8">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+                <div class="flex-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-3">
+                        <span>تقرير محاسبي معتمد</span>
+                        <span>•</span>
+                        <select id="reportType" class="editable-field bg-transparent font-bold text-slate-900 focus:outline-none cursor-pointer" onchange="saveAndCalculate()">
+                            <option value="التقرير المالي السنوي">التقرير المالي السنوي</option>
+                            <option value="التقرير المالي الشهري">التقرير المالي الشهري</option>
+                            <option value="التقرير المالي الربع سنوي">التقرير المالي الربع سنوي</option>
+                        </select>
+                    </div>
+                    <input type="text" id="storeName" value="تقرير الأداء المالي — محل الملابس" 
+                           class="editable-field w-full text-2xl sm:text-3xl font-extrabold text-slate-900 bg-slate-50/70 border border-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-slate-800 transition"
+                           placeholder="أدخل اسم المحل أو المشروع..." oninput="saveAndCalculate()">
+                </div>
+
+                <!-- بيانات الفترة والإعداد -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 gap-2.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 min-w-[260px]">
+                    <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                        <span class="text-slate-500 font-semibold whitespace-nowrap">الفترة المالية:</span>
+                        <input type="text" id="reportPeriod" value="السنة المالية 2026" 
+                               class="editable-field text-left font-bold text-slate-800 bg-white border border-slate-200 rounded-lg px-2 py-1 w-40 focus:outline-none focus:border-slate-800"
+                               oninput="saveAndCalculate()">
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                        <span class="text-slate-500 font-semibold whitespace-nowrap">تاريخ الإعداد:</span>
+                        <input type="text" id="reportDate" value="" 
+                               class="editable-field text-left font-bold text-slate-800 bg-white border border-slate-200 rounded-lg px-2 py-1 w-40 focus:outline-none focus:border-slate-800"
+                               oninput="saveAndCalculate()">
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                        <span class="text-slate-500 font-semibold whitespace-nowrap">إعداد المحاسب:</span>
+                        <input type="text" id="accountantName" value="أحمد — المحاسب" 
+                               class="editable-field text-left font-bold text-slate-800 bg-white border border-slate-200 rounded-lg px-2 py-1 w-40 focus:outline-none focus:border-slate-800"
+                               oninput="saveAndCalculate()">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. بطاقات الملخص التنفيذي السريع (4 KPI Cards) -->
+        <section class="mb-8 page-break-inside-avoid">
+            <h2 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                <span>الملخص التنفيذي السريع</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- بطاقة صافي المبيعات -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 relative overflow-hidden">
+                    <div class="text-xs font-bold text-slate-500 mb-1">صافي المبيعات</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums" id="kpiNetSales">0.00 <span class="text-xs font-semibold text-slate-500">د.ل</span></div>
+                    <div class="mt-2 text-[11px] text-slate-500">إجمالي الإيرادات بعد المرتجعات</div>
+                </div>
+
+                <!-- بطاقة صافي الأرباح -->
+                <div id="kpiProfitCard" class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 relative overflow-hidden">
+                    <div class="text-xs font-bold text-emerald-800 mb-1" id="kpiProfitLabel">صافي الأرباح للفترة</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-700 tabular-nums" id="kpiNetProfit">0.00 <span class="text-xs font-semibold">د.ل</span></div>
+                    <div class="mt-2 text-[11px] text-emerald-700/80" id="kpiProfitMarginText">هامش صافي الربح: 0.0%</div>
+                </div>
+
+                <!-- بطاقة قيمة المخزون الحالي -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 relative overflow-hidden">
+                    <div class="text-xs font-bold text-slate-500 mb-1">قيمة المواد في المخزن</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums" id="kpiInventory">0.00 <span class="text-xs font-semibold text-slate-500">د.ل</span></div>
+                    <div class="mt-2 text-[11px] text-slate-500">رصيد المخزون الفعلي آخر المدة</div>
+                </div>
+
+                <!-- بطاقة السيولة المتوفرة -->
+                <div class="bg-blue-50/60 border border-blue-200/80 rounded-2xl p-4 relative overflow-hidden">
+                    <div class="text-xs font-bold text-blue-900 mb-1">السيولة المتوفرة</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-blue-900 tabular-nums" id="kpiLiquidity">0.00 <span class="text-xs font-semibold text-blue-700">د.ل</span></div>
+                    <div class="mt-2 text-[11px] text-blue-800/80">النقدية بالصندوق والمصرف</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. الجدول المحاسبي الرئيسي: قائمة الدخل وحركة البضاعة -->
+        <section class="mb-8 page-break-inside-avoid">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                    <span>أولاً: قائمة الدخل وحركة البضاعة والمشتريات</span>
+                </h2>
+                <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg font-semibold">العملة: الدينار الليبي (د.ل)</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900 text-white text-xs sm:text-sm">
+                            <th class="py-3.5 px-4 font-bold w-1/2">البند المحاسبي</th>
+                            <th class="py-3.5 px-4 font-bold text-left w-1/4">القيمة (د.ل)</th>
+                            <th class="py-3.5 px-4 font-bold text-slate-300 hidden sm:table-cell w-1/4">البيان / آلية الاحتساب</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                        
+                        <!-- قسم 1: الإيرادات والمبيعات -->
+                        <tr class="bg-slate-100/80">
+                            <td colspan="3" class="py-2.5 px-4 font-extrabold text-slate-800">1. الإيرادات والمبيعات</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3 px-4 font-semibold text-slate-700">إجمالي قيمة المبيعات</td>
+                            <td class="py-2.5 px-4 text-left">
+                                <input type="number" step="0.01" id="grossSales" placeholder="0.00" 
+                                       class="editable-field w-full sm:w-40 text-left font-bold tabular-nums text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                       oninput="saveAndCalculate()">
+                            </td>
+                            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">إجمالي المبيعات المحققة خلال الفترة</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3 px-4 font-medium text-slate-600">(-) مرتجعات وخصومات المبيعات</td>
+                            <td class="py-2.5 px-4 text-left">
+                                <input type="number" step="0.01" id="salesReturns" placeholder="0.00" 
+                                       class="editable-field w-full sm:w-40 text-left font-semibold tabular-nums text-rose-600 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                       oninput="saveAndCalculate()">
+                            </td>
+                            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">تُطرح للوصول لصافي المبيعات</td>
+                        </tr>
+                        <tr class="bg-slate-50 font-extrabold text-slate-900">
+                            <td class="py-3 px-4">صافي المبيعات</td>
+                            <td class="py-3 px-4 text-left tabular-nums text-base" id="netSalesCell">0.00</td>
+                            <td class="py-3 px-4 text-xs text-slate-500 font-normal hidden sm:table-cell">إجمالي المبيعات - المرتجعات</td>
+                        </tr>
+
+                        <!-- قسم 2: حركة المخزون والمشتريات وتكلفة المواد المباعة -->
+                        <tr class="bg-slate-100/80">
+                            <td colspan="3" class="py-2.5 px-4 font-extrabold text-slate-800">2. المشتريات وحركة المخزون وتكلفة المواد المباعة</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3 px-4 font-medium text-slate-700">مخزون أول المدة</td>
+                            <td class="py-2.5 px-4 text-left">
+                                <input type="number" step="0.01" id="openingInventory" placeholder="0.00" 
+                                       class="editable-field w-full sm:w-40 text-left font-semibold tabular-nums text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                       oninput="saveAndCalculate()">
+                            </td>
+                            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">قيمة البضاعة في بداية الفترة</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3 px-4 font-semibold text-slate-700">(+) قيمة المشتريات خلال الفترة</td>
+                            <td class="py-2.5 px-4 text-left">
+                                <input type="number" step="0.01" id="purchases" placeholder="0.00" 
+                                       class="editable-field w-full sm:w-40 text-left font-bold tabular-nums text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                       oninput="saveAndCalculate()">
+                            </td>
+                            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">صافي فواتير الشراء المضافة للمخزن</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3 px-4 font-semibold text-slate-700">(-) قيمة المواد في المخزن (آخر المدة)</td>
+                            <td class="py-2.5 px-4 text-left">
+                                <input type="number" step="0.01" id="closingInventory" placeholder="0.00" 
+                                       class="editable-field w-full sm:w-40 text-left font-bold tabular-nums text-blue-800 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                       oninput="saveAndCalculate()">
+                            </td>
+                            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">قيمة الجرد الفعلي المتبقي حالياً</td>
+                        </tr>
+                        <tr class="bg-slate-50 font-extrabold text-slate-900">
+                            <td class="py-3 px-4">
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                                    <span>تكلفة المواد المباعة (COGS)</span>
+                                    <label class="no-view inline-flex items-center gap-1 text-[11px] font-normal text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200 cursor-pointer">
+                                        <input type="checkbox" id="manualCogsToggle" onchange="toggleManualCogs()">
+                                        <span>إدخال يدوي مباشر</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="py-2.5 px-4 text-left tabular-nums text-base">
+                                <span id="cogsAutoDisplay">0.00</span>
+                                <input type="number" step="0.01" id="manualCogsInput" placeholder="0.00" 
+                                       class="hidden editable-field w-full sm:w-40 text-left font-bold tabular-nums text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                       oninput="saveAndCalculate()">
+                            </td>
+                            <td class="py-3 px-4 text-xs text-slate-500 font-normal hidden sm:table-cell" id="cogsNoteCell">أول المدة + المشتريات - آخر المدة</td>
+                        </tr>
+
+                        <!-- قسم 3: مجمل وصافي الأرباح -->
+                        <tr class="bg-slate-100/80">
+                            <td colspan="3" class="py-2.5 px-4 font-extrabold text-slate-800">3. مجمل الربح والمصروفات وصافي النتيجة</td>
+                        </tr>
+                        <tr class="bg-emerald-50/40 font-extrabold text-slate-900">
+                            <td class="py-3 px-4">مجمل الربح التجاري</td>
+                            <td class="py-3 px-4 text-left tabular-nums text-base text-emerald-800" id="grossProfitCell">0.00</td>
+                            <td class="py-3 px-4 text-xs text-slate-500 font-normal hidden sm:table-cell">صافي المبيعات - تكلفة المواد المباعة</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/70">
+                            <td class="py-3 px-4 font-semibold text-slate-700">(-) إجمالي المصروفات التشغيلية</td>
+                            <td class="py-2.5 px-4 text-left">
+                                <input type="number" step="0.01" id="operatingExpenses" placeholder="0.00" 
+                                       class="editable-field w-full sm:w-40 text-left font-bold tabular-nums text-rose-700 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                       oninput="saveAndCalculate()">
+                            </td>
+                            <td class="py-3 px-4 text-xs text-slate-500 hidden sm:table-cell">إيجار، رواتب، كهرباء، صيانة، إدارية</td>
+                        </tr>
+                        <tr id="netProfitRow" class="bg-emerald-600 text-white font-extrabold text-sm sm:text-base">
+                            <td class="py-4 px-4">قيمة الأرباح الصافية للفترة</td>
+                            <td class="py-4 px-4 text-left tabular-nums text-lg" id="netProfitCell">0.00</td>
+                            <td class="py-4 px-4 text-xs text-emerald-100 font-normal hidden sm:table-cell">مجمل الربح - المصروفات التشغيلية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. القسم الثالث والرابع: الموقف النقدي (السيولة) + المؤشرات التحليلية -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 page-break-inside-avoid">
+            
+            <!-- جدول السيولة المتوفرة (7 أعمدة) -->
+            <section class="lg:col-span-7">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    <span>ثانياً: الموقف النقدي والسيولة المتوفرة</span>
+                </h2>
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800 text-white text-xs sm:text-sm">
+                                <th class="py-3 px-4 font-bold">بند السيولة</th>
+                                <th class="py-3 px-4 font-bold text-left">الرصيد (د.ل)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-3 px-4 font-medium text-slate-700">النقدية في الصندوق (الخزينة بالمحل)</td>
+                                <td class="py-2.5 px-4 text-left">
+                                    <input type="number" step="0.01" id="cashInHand" placeholder="0.00" 
+                                           class="editable-field w-full sm:w-36 text-left font-semibold tabular-nums text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                           oninput="saveAndCalculate()">
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="py-3 px-4 font-medium text-slate-700">الأرصدة المصرفية / البطاقات والمحافظ</td>
+                                <td class="py-2.5 px-4 text-left">
+                                    <input type="number" step="0.01" id="bankBalance" placeholder="0.00" 
+                                           class="editable-field w-full sm:w-36 text-left font-semibold tabular-nums text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-slate-900"
+                                           oninput="saveAndCalculate()">
+                                </td>
+                            </tr>
+                            <tr class="bg-blue-50 font-extrabold text-blue-950">
+                                <td class="py-3.5 px-4">إجمالي قيمة السيولة المتوفرة</td>
+                                <td class="py-3.5 px-4 text-left tabular-nums text-base" id="totalLiquidityCell">0.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- المؤشرات والنسب المحاسبية (5 أعمدة) -->
+            <section class="lg:col-span-5">
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <span>ثالثاً: المؤشرات التحليلية</span>
+                </h2>
+                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-800">هامش مجمل الربح</div>
+                            <div class="text-[11px] text-slate-500">مجمل الربح ÷ صافي المبيعات</div>
+                        </div>
+                        <div class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums" id="grossMarginRatio">0.0%</div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-800">هامش صافي الربح</div>
+                            <div class="text-[11px] text-slate-500">صافي الأرباح ÷ صافي المبيعات</div>
+                        </div>
+                        <div class="text-base sm:text-lg font-extrabold text-emerald-700 tabular-nums" id="netMarginRatio">0.0%</div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold text-slate-800">نسبة تغطية المخزون للمبيعات</div>
+                            <div class="text-[11px] text-slate-500">المخزون الحالي ÷ تكلفة المبيعات</div>
+                        </div>
+                        <div class="text-base sm:text-lg font-extrabold text-slate-900 tabular-nums" id="inventoryRatio">0.0%</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 5. ملاحظات وتوصيات المحاسب -->
+        <section class="mb-8 page-break-inside-avoid">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span>
+                <span>رابعاً: ملخص وملاحظات المحاسب للإدارة</span>
+            </h2>
+            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4">
+                <textarea id="accountantNotes" rows="4" 
+                          class="editable-field w-full bg-white border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none focus:border-slate-800"
+                          placeholder="اكتب هنا خلاصة سير العمل المحاسبي، ملاحظات حركة المخزون، أو التوصيات للإدارة..."
+                          oninput="saveAndCalculate()">تمت مطابقة جميع قيود المبيعات والمشتريات وأرصدة الصندوق والمصرف للفترة المحددة. يُوصى بالاستمرار في متابعة الأصناف بطيئة الحركة وتحسين دوران المخزون لتعزيز السيولة النقدية.</textarea>
+            </div>
+        </section>
+
+        <!-- تذييل التقرير والتوقيعات -->
+        <footer class="border-t border-slate-200 pt-6 mt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 text-xs text-slate-500 page-break-inside-avoid">
+            <div>
+                <p class="font-bold text-slate-700">ملاحظة نظامية:</p>
+                <p>أُعد هذا التقرير بناءً على السجلات المحاسبية وحركة الجرد والمبيعات المعتمدة في المحل.</p>
+            </div>
+            <div class="flex gap-10 self-end sm:self-auto">
+                <div class="text-center">
+                    <p class="font-bold text-slate-800 mb-6">إعداد المحاسب</p>
+                    <div class="w-32 border-b border-slate-400"></div>
+                </div>
+                <div class="text-center">
+                    <p class="font-bold text-slate-800 mb-6">اعتماد مدير المحل</p>
+                    <div class="w-32 border-b border-slate-400"></div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // مفتاح التخزين المحلي في المتصفح
+        const STORAGE_KEY = 'clothing_store_financial_report_v1';
+
+        // دالة تنسيق الأرقام بفواصل الآلاف ومنزلتين عشريتين
+        function formatCurrency(num) {
+            if (isNaN(num) || num === null) num = 0;
+            return Number(num).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // جلب القيمة الرقمية من حقل الإدخال
+        function getVal(id) {
+            const el = document.getElementById(id);
+            if (!el) return 0;
+            const val = parseFloat(el.value);
+            return isNaN(val) ? 0 : val;
+        }
+
+        // التبديل بين الحساب التلقائي والإدخال اليدوي لتكلفة المواد المباعة
+        function toggleManualCogs() {
+            const isManual = document.getElementById('manualCogsToggle').checked;
+            const autoDisplay = document.getElementById('cogsAutoDisplay');
+            const manualInput = document.getElementById('manualCogsInput');
+            const noteCell = document.getElementById('cogsNoteCell');
+
+            if (isManual) {
+                autoDisplay.classList.add('hidden');
+                manualInput.classList.remove('hidden');
+                noteCell.textContent = 'قيمة مدخلة يدوياً من سجل المبيعات';
+            } else {
+                autoDisplay.classList.remove('hidden');
+                manualInput.classList.add('hidden');
+                noteCell.textContent = 'أول المدة + المشتريات - آخر المدة';
+            }
+            saveAndCalculate();
+        }
+
+        // الحساب التلقائي لجميع البنود وتحديث البطاقات والمؤشرات + الحفظ التلقائي
+        function saveAndCalculate() {
+            // 1. المبيعات
+            const grossSales = getVal('grossSales');
+            const salesReturns = getVal('salesReturns');
+            const netSales = grossSales - salesReturns;
+
+            // 2. المخزون والمشتريات وتكلفة المواد المباعة
+            const openingInventory = getVal('openingInventory');
+            const purchases = getVal('purchases');
+            const closingInventory = getVal('closingInventory');
+            const isManualCogs = document.getElementById('manualCogsToggle').checked;
+            
+            let cogs = 0;
+            if (isManualCogs) {
+                cogs = getVal('manualCogsInput');
+            } else {
+                cogs = (openingInventory + purchases) - closingInventory;
+            }
+
+            // 3. الأرباح والمصروفات
+            const grossProfit = netSales - cogs;
+            const operatingExpenses = getVal('operatingExpenses');
+            const netProfit = grossProfit - operatingExpenses;
+
+            // 4. السيولة
+            const cashInHand = getVal('cashInHand');
+            const bankBalance = getVal('bankBalance');
+            const totalLiquidity = cashInHand + bankBalance;
+
+            // 5. النسب التحليلية
+            const grossMargin = netSales !== 0 ? (grossProfit / netSales) * 100 : 0;
+            const netMargin = netSales !== 0 ? (netProfit / netSales) * 100 : 0;
+            const inventoryCoverage = cogs !== 0 ? (closingInventory / cogs) * 100 : 0;
+
+            // تحديث خلايا الجدول
+            document.getElementById('netSalesCell').textContent = formatCurrency(netSales);
+            document.getElementById('cogsAutoDisplay').textContent = formatCurrency(cogs);
+            document.getElementById('grossProfitCell').textContent = formatCurrency(grossProfit);
+            document.getElementById('netProfitCell').textContent = formatCurrency(netProfit);
+            document.getElementById('totalLiquidityCell').textContent = formatCurrency(totalLiquidity);
+
+            // تحديث بطاقات KPI العلوية
+            document.getElementById('kpiNetSales').innerHTML = `${formatCurrency(netSales)} <span class="text-xs font-semibold text-slate-500">د.ل</span>`;
+            document.getElementById('kpiNetProfit').innerHTML = `${formatCurrency(netProfit)} <span class="text-xs font-semibold">د.ل</span>`;
+            document.getElementById('kpiInventory').innerHTML = `${formatCurrency(closingInventory)} <span class="text-xs font-semibold text-slate-500">د.ل</span>`;
+            document.getElementById('kpiLiquidity').innerHTML = `${formatCurrency(totalLiquidity)} <span class="text-xs font-semibold text-blue-700">د.ل</span>`;
+            document.getElementById('kpiProfitMarginText').textContent = `هامش صافي الربح: ${netMargin.toFixed(1)}%`;
+
+            // تلوين بطاقة وصف صافي الربح حسب الربح أو الخسارة
+            const profitCard = document.getElementById('kpiProfitCard');
+            const profitRow = document.getElementById('netProfitRow');
+            const profitLabel = document.getElementById('kpiProfitLabel');
+            const kpiNetProfitEl = document.getElementById('kpiNetProfit');
+
+            if (netProfit < 0) {
+                profitCard.className = 'bg-rose-50/80 border border-rose-200 rounded-2xl p-4 relative overflow-hidden';
+                profitLabel.className = 'text-xs font-bold text-rose-800 mb-1';
+                profitLabel.textContent = 'صافي الخسارة للفترة';
+                kpiNetProfitEl.className = 'text-xl sm:text-2xl font-extrabold text-rose-700 tabular-nums';
+                profitRow.className = 'bg-rose-600 text-white font-extrabold text-sm sm:text-base';
+            } else {
+                profitCard.className = 'bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 relative overflow-hidden';
+                profitLabel.className = 'text-xs font-bold text-emerald-800 mb-1';
+                profitLabel.textContent = 'صافي الأرباح للفترة';
+                kpiNetProfitEl.className = 'text-xl sm:text-2xl font-extrabold text-emerald-700 tabular-nums';
+                profitRow.className = 'bg-emerald-600 text-white font-extrabold text-sm sm:text-base';
+            }
+
+            // تحديث المؤشرات التحليلية
+            document.getElementById('grossMarginRatio').textContent = `${grossMargin.toFixed(1)}%`;
+            document.getElementById('netMarginRatio').textContent = `${netMargin.toFixed(1)}%`;
+            document.getElementById('netMarginRatio').className = `text-base sm:text-lg font-extrabold tabular-nums ${netMargin < 0 ? 'text-rose-600' : 'text-emerald-700'}`;
+            document.getElementById('inventoryRatio').textContent = `${inventoryCoverage.toFixed(1)}%`;
+
+            // حفظ الحالة في LocalStorage
+            saveToLocalStorage();
+        }
+
+        // جمع كافة بيانات النموذج في كائن واحد
+        function collectFormData() {
+            return {
+                reportType: document.getElementById('reportType').value,
+                storeName: document.getElementById('storeName').value,
+                reportPeriod: document.getElementById('reportPeriod').value,
+                reportDate: document.getElementById('reportDate').value,
+                accountantName: document.getElementById('accountantName').value,
+                grossSales: document.getElementById('grossSales').value,
+                salesReturns: document.getElementById('salesReturns').value,
+                openingInventory: document.getElementById('openingInventory').value,
+                purchases: document.getElementById('purchases').value,
+                closingInventory: document.getElementById('closingInventory').value,
+                manualCogsToggle: document.getElementById('manualCogsToggle').checked,
+                manualCogsInput: document.getElementById('manualCogsInput').value,
+                operatingExpenses: document.getElementById('operatingExpenses').value,
+                cashInHand: document.getElementById('cashInHand').value,
+                bankBalance: document.getElementById('bankBalance').value,
+                accountantNotes: document.getElementById('accountantNotes').value
+            };
+        }
+
+        // تطبيق البيانات على الحقول
+        function applyFormData(data) {
+            if (!data) return;
+            if (data.reportType !== undefined) document.getElementById('reportType').value = data.reportType;
+            if (data.storeName !== undefined) document.getElementById('storeName').value = data.storeName;
+            if (data.reportPeriod !== undefined) document.getElementById('reportPeriod').value = data.reportPeriod;
+            if (data.reportDate !== undefined) document.getElementById('reportDate').value = data.reportDate;
+            if (data.accountantName !== undefined) document.getElementById('accountantName').value = data.accountantName;
+            if (data.grossSales !== undefined) document.getElementById('grossSales').value = data.grossSales;
+            if (data.salesReturns !== undefined) document.getElementById('salesReturns').value = data.salesReturns;
+            if (data.openingInventory !== undefined) document.getElementById('openingInventory').value = data.openingInventory;
+            if (data.purchases !== undefined) document.getElementById('purchases').value = data.purchases;
+            if (data.closingInventory !== undefined) document.getElementById('closingInventory').value = data.closingInventory;
+            if (data.manualCogsToggle !== undefined) {
+                document.getElementById('manualCogsToggle').checked = data.manualCogsToggle;
+            }
+            if (data.manualCogsInput !== undefined) document.getElementById('manualCogsInput').value = data.manualCogsInput;
+            if (data.operatingExpenses !== undefined) document.getElementById('operatingExpenses').value = data.operatingExpenses;
+            if (data.cashInHand !== undefined) document.getElementById('cashInHand').value = data.cashInHand;
+            if (data.bankBalance !== undefined) document.getElementById('bankBalance').value = data.bankBalance;
+            if (data.accountantNotes !== undefined) document.getElementById('accountantNotes').value = data.accountantNotes;
+
+            toggleManualCogs();
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(collectFormData()));
+            } catch (e) {
+                console.warn('تعذر الحفظ التلقائي في المتصفح', e);
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    applyFormData(JSON.parse(saved));
+                } else {
+                    // تعيين تاريخ اليوم افتراضياً
+                    const today = new Date().toISOString().split('T')[0];
+                    document.getElementById('reportDate').value = today;
+                    saveAndCalculate();
+                }
+            } catch (e) {
+                saveAndCalculate();
+            }
+        }
+
+        // التبديل بين وضع الإدخال ووضع المعاينة الرسمية
+        function toggleViewMode() {
+            document.body.classList.toggle('view-mode');
+            const isView = document.body.classList.contains('view-mode');
+            const btnText = document.getElementById('toggleViewText');
+            const btn = document.getElementById('toggleViewBtn');
+
+            if (isView) {
+                btnText.textContent = 'العودة لوضع التعديل';
+                btn.classList.replace('bg-slate-800', 'bg-amber-600');
+                btn.classList.replace('hover:bg-slate-700', 'hover:bg-amber-700');
+                showToast('تم تفعيل وضع العرض الرسمي للمدير', '👁️');
+            } else {
+                btnText.textContent = 'معاينة التقرير الرسمي';
+                btn.classList.replace('bg-amber-600', 'bg-slate-800');
+                btn.classList.replace('hover:bg-amber-700', 'hover:bg-slate-700');
+            }
+        }
+
+        // قائمة خيارات البيانات
+        function toggleDataMenu() {
+            document.getElementById('dataMenu').classList.toggle('hidden');
+        }
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('dataMenu');
+            if (!menu.contains(e.target) && !e.target.closest('button[onclick="toggleDataMenu()"]')) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // تعبئة بيانات تجريبية للمعاينة
+        function loadSampleData() {
+            const sample = {
+                reportType: 'التقرير المالي السنوي',
+                storeName: 'تقرير الأداء المالي — محل الملابس',
+                reportPeriod: 'السنة التشغيلية الأولى (2026)',
+                reportDate: new Date().toISOString().split('T')[0],
+                accountantName: 'أحمد — المحاسب',
+                grossSales: '420000',
+                salesReturns: '8500',
+                openingInventory: '95000',
+                purchases: '260000',
+                closingInventory: '112000',
+                manualCogsToggle: false,
+                manualCogsInput: '',
+                operatingExpenses: '74000',
+                cashInHand: '18500',
+                bankBalance: '43200',
+                accountantNotes: '1. حقق المحل خلال السنة التشغيلية الأولى صافي مبيعات بلغ 411,500 د.ل بهامش ربح إجمالي مستقر.\n2. قيمة المخزون الحالي (112,000 د.ل) تعكس بضاعة موسمية وجديدة جاهزة للتصريف، ويُوصى بعمل عروض ترويجية للأصناف المتبقية من الموسم السابق لرفع السيولة النقدية.\n3. جميع الالتزامات الشهرية والرواتب مسددة بانتظام والسيولة المتوفرة تغطي احتياجات الشراء القادمة.'
+            };
+            applyFormData(sample);
+            showToast('تم تحميل بيانات تجريبية للمعاينة', '✨');
+        }
+
+        // تصدير البيانات كملف JSON
+        function exportJSON() {
+            const data = collectFormData();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const periodSlug = (data.reportPeriod || 'report').replace(/\s+/g, '_');
+            a.href = url;
+            a.download = `تقرير_مالي_${periodSlug}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير ملف البيانات بنجاح', '📥');
+        }
+
+        // استيراد بيانات من ملف JSON
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    applyFormData(data);
+                    showToast('تم استيراد بيانات التقرير بنجاح', '📤');
+                } catch (err) {
+                    showToast('صيغة الملف غير صالحة', '⚠️');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // نافذة تأكيد تصفير الحقول
+        function openResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            const emptyData = {
+                grossSales: '',
+                salesReturns: '',
+                openingInventory: '',
+                purchases: '',
+                closingInventory: '',
+                manualCogsToggle: false,
+                manualCogsInput: '',
+                operatingExpenses: '',
+                cashInHand: '',
+                bankBalance: '',
+                accountantNotes: ''
+            };
+            applyFormData(emptyData);
+            closeResetModal();
+            showToast('تم تصفير جميع الأرقام لبدء تقرير جديد', '🗑️');
+        }
+
+        // إشعار Toast مؤقت
+        let toastTimeout;
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.onload = function() {
+            loadFromLocalStorage();
+        };
+    </script>
+</body>
+</html>
