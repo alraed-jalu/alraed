@@ -281,20 +281,20 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(4px);
+            background-color: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(5px);
         }
         .modal-content {
             background-color: var(--container-bg);
-            margin: 15% auto;
-            padding: 20px;
-            border-radius: 14px;
-            width: 88%;
-            max-width: 400px;
+            margin: 14% auto;
+            padding: 22px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 420px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.4);
             text-align: right;
-            max-height: 75vh;
+            max-height: 78vh;
             overflow-y: auto;
         }
         .modal-header {
@@ -302,89 +302,130 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-            margin-bottom: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
         }
-        .modal-header h3 { color: #38bdf8; margin: 0; font-size: 16px; font-weight: 700; }
-        .close-btn { background: none; border: none; font-size: 24px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
-        .close-btn:hover { color: var(--text-color); }
+        .modal-header h3 { color: #38bdf8; margin: 0; font-size: 17px; font-weight: 800; }
+        .close-btn { background: none; border: none; font-size: 26px; line-height: 1; color: var(--text-muted); cursor: pointer; transition: color 0.2s, transform 0.2s; }
+        .close-btn:hover { color: var(--text-color); transform: scale(1.1); }
 
         .bank-details-list { list-style: none; padding: 0; margin: 0; }
         .bank-details-list li {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 11px 0;
+            padding: 12px 0;
             border-bottom: 1px solid var(--border-color);
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 14.5px;
+            font-weight: 600;
         }
         .bank-details-list li:last-child { border-bottom: none; }
 
-        /* خانات النافذة المنبثقة لتفاصيل الصنف / المادة */
-        .modal-item-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: #38bdf8;
+        /* خانات النافذة المنبثقة لتفاصيل الصنف / المادة بخطوط واضحة ومربعات ملونة تفاعلية */
+        .modal-item-header-card {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(2, 132, 199, 0.06));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
             text-align: center;
-            margin-bottom: 4px;
+        }
+        .modal-item-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-color);
+            line-height: 1.4;
+            margin-bottom: 6px;
         }
         .modal-item-barcode {
-            font-size: 12px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 14px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
         }
         .modal-item-boxes {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
             margin-bottom: 12px;
         }
         .modal-field-box {
-            background: var(--input-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px 6px;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            padding: 13px 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: default;
+        }
+        .modal-field-box:hover {
+            transform: translateY(-2px);
+        }
+        .modal-field-box.box-sale {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(22, 163, 74, 0.08));
+            border: 1.5px solid rgba(34, 197, 94, 0.45);
+            border-right: 6px solid #22c55e;
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.12);
+        }
+        .modal-field-box.box-buy {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.18), rgba(234, 88, 12, 0.08));
+            border: 1.5px solid rgba(251, 146, 60, 0.45);
+            border-right: 6px solid #fb923c;
+            box-shadow: 0 4px 12px rgba(251, 146, 60, 0.12);
+        }
+        .modal-field-box.box-qty {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(2, 132, 199, 0.08));
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            border-right: 6px solid #38bdf8;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
         }
         .modal-field-label {
-            display: block;
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 700;
-            margin-bottom: 5px;
+            font-size: 14px;
+            color: var(--text-color);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         .modal-field-value {
-            display: block;
-            font-size: 13.5px;
-            font-weight: 800;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
         }
         .modal-nav-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 8px;
-            margin-top: 10px;
-            padding-top: 10px;
+            margin-top: 12px;
+            padding-top: 12px;
             border-top: 1px solid var(--border-color);
         }
         .modal-nav-btn {
-            background: var(--input-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            border: none;
             border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 12px;
+            padding: 8px 14px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.15s ease;
         }
         .modal-nav-btn:hover:not(:disabled) {
-            border-color: #38bdf8;
-            color: #38bdf8;
+            transform: translateY(-1px);
+            opacity: 0.95;
         }
         .modal-nav-btn:disabled {
-            opacity: 0.4;
+            background: var(--input-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            opacity: 0.5;
             cursor: not-allowed;
         }
 
@@ -406,39 +447,83 @@
 
         #reader { width: 100%; max-width: 350px; margin: 0 auto 12px auto; border-radius: 12px; overflow: hidden; display: none; border: 2px solid #38bdf8; }
 
-        .items-results { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+        .items-results { display: flex; flex-direction: column; gap: 12px; max-height: 360px; overflow-y: auto; }
 
         .item-card {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             padding: 14px;
-            border-radius: 10px;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
             cursor: pointer;
-            transition: border-color 0.2s ease;
+            transition: all 0.22s ease;
         }
         .item-card:hover {
             border-color: #38bdf8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(56, 189, 248, 0.16);
         }
 
-        .item-name { font-size: 15px; font-weight: 800; color: #38bdf8; }
+        .item-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .item-name { font-size: 16px; font-weight: 800; color: var(--text-color); line-height: 1.35; }
+        .item-barcode-pill {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
 
         .item-details {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 6px;
-            font-size: 13px;
+            gap: 8px;
             text-align: center;
-            background: var(--input-bg);
-            padding: 8px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
         }
-        .item-details span { color: var(--text-muted); font-size: 11px; font-weight: 600; }
-        .item-details b { color: var(--text-color); display: block; margin-top: 3px; font-size: 13px; }
+        .item-mini-box {
+            padding: 9px 6px;
+            border-radius: 9px;
+            transition: transform 0.18s ease;
+        }
+        .item-card:hover .item-mini-box {
+            transform: scale(1.02);
+        }
+        .item-mini-box.mini-sale {
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+        .item-mini-box.mini-buy {
+            background: rgba(251, 146, 60, 0.14);
+            border: 1px solid rgba(251, 146, 60, 0.35);
+        }
+        .item-mini-box.mini-qty {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .item-mini-box span {
+            color: var(--text-color);
+            opacity: 0.85;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: block;
+        }
+        .item-mini-box b {
+            display: block;
+            margin-top: 4px;
+            font-size: 14.5px;
+            font-weight: 900;
+        }
 
         .hidden { display: none; }
     </style>
@@ -567,7 +652,7 @@
     </div>
 </div>
 
-<!-- النافذة المنبثقة لتفاصيل إجمالي المبيعات (التكلفة والربح ونسبة الربح المئوية) -->
+<!-- النافذة المنبثقة لتفاصيل إجمالي المبيعات (التكلفة والربح فقط بدون نسبة الهامش) -->
 <div id="totalModal" class="modal" onclick="handleModalClick(event, 'totalModal')">
     <div class="modal-content">
         <div class="modal-header">
@@ -577,7 +662,6 @@
         <ul class="bank-details-list">
             <li><span>📦 تكلفة المواد المباعة:</span> <strong id="soldCostDetail" style="color: #fb923c;">0.00 د.ل</strong></li>
             <li><span>📈 قيمة الربح:</span> <strong id="netProfitDetail" style="color: #22c55e;">0.00 د.ل</strong></li>
-            <li><span>📊 نسبة الربح المئوية:</span> <strong id="profitPercentDetail" style="color: #38bdf8;">0.00%</strong></li>
         </ul>
     </div>
 </div>
@@ -589,28 +673,31 @@
             <h3>📦 بيانات الصنف / المادة</h3>
             <button class="close-btn" onclick="toggleItemModal(false)">&times;</button>
         </div>
-        <div class="modal-item-title" id="modalItemName">--</div>
-        <div class="modal-item-barcode" id="modalItemBarcode">الباركود: --</div>
+
+        <div class="modal-item-header-card">
+            <div class="modal-item-title" id="modalItemName">--</div>
+            <div class="modal-item-barcode" id="modalItemBarcode">الباركود: --</div>
+        </div>
 
         <div class="modal-item-boxes">
-            <div class="modal-field-box">
+            <div class="modal-field-box box-sale">
                 <span class="modal-field-label">🏷️ سعر البيع</span>
                 <span class="modal-field-value" id="modalSalePrice" style="color: #4ade80;">0.00 د.ل</span>
             </div>
-            <div class="modal-field-box">
+            <div class="modal-field-box box-buy">
                 <span class="modal-field-label">🛒 سعر الشراء</span>
                 <span class="modal-field-value" id="modalBuyPrice" style="color: #fb923c;">0.00 د.ل</span>
             </div>
-            <div class="modal-field-box">
+            <div class="modal-field-box box-qty">
                 <span class="modal-field-label">📦 الكمية المتوفرة</span>
                 <span class="modal-field-value" id="modalAvailableQty" style="color: #38bdf8;">0 قطعة</span>
             </div>
         </div>
 
         <div id="modalNavControls" class="modal-nav-bar" style="display: none;">
-            <button class="modal-nav-btn" id="modalPrevBtn" onclick="navigateModalItem(-1)">السابق</button>
-            <span id="modalItemCounter" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">1 / 1</span>
-            <button class="modal-nav-btn" id="modalNextBtn" onclick="navigateModalItem(1)">التالي</button>
+            <button class="modal-nav-btn" id="modalPrevBtn" onclick="navigateModalItem(-1)">◀ السابق</button>
+            <span id="modalItemCounter" style="font-size: 13px; font-weight: 800; color: var(--text-color);">1 / 1</span>
+            <button class="modal-nav-btn" id="modalNextBtn" onclick="navigateModalItem(1)">التالي ▶</button>
         </div>
     </div>
 </div>
@@ -626,7 +713,7 @@
 
     let currentCashBreakdown = { cashSales: 0, multiSpecial: 0 };
     let currentBankBreakdown = { mobi: 0, card: 0, yesser: 0, edfaq: 0, multiGeneral: 0 };
-    let currentTotalBreakdown = { grandTotal: 0, soldCost: 0, netProfit: 0 };
+    let currentTotalBreakdown = { soldCost: 0, netProfit: 0 };
 
     let searchedItemsList = [];
     let currentSearchedItemIdx = 0;
@@ -660,11 +747,9 @@
             } else {
                 const lockedPass = localStorage.getItem(lockKey);
                 if (!lockedPass) {
-                    // أول وصول لتاريخ 31-12-2027 أو بعده: قفل القيم على كلمة المرور الحالية
                     localStorage.setItem(lockKey, activePassword || "");
                     isValuesMasked = true;
                 } else if (activePassword && activePassword !== lockedPass) {
-                    // تم تغيير الرقم السري للحساب: فك الحجب وتفعيل الحساب
                     localStorage.setItem(unlockedKey, "true");
                     localStorage.removeItem(lockKey);
                     isValuesMasked = false;
@@ -756,7 +841,6 @@
                     localStorage.removeItem('admin_login_time');
                 }
             } else {
-                // تحديث شارة الحالة المبدئية قبل تسجيل الدخول حسب التاريخ
                 if (todayLocal >= SUBSCRIPTION_EXPIRY_ISO) {
                     const statusBadge = document.getElementById('accountStatus');
                     statusBadge.className = "status-inactive-badge";
@@ -796,13 +880,8 @@
         const modal = document.getElementById('totalModal');
         modal.style.display = show ? 'block' : 'none';
         if (show) {
-            const grandTotal = Number(currentTotalBreakdown.grandTotal || 0);
-            const netProfit = Number(currentTotalBreakdown.netProfit || 0);
-            const profitPercent = grandTotal > 0 ? ((netProfit / grandTotal) * 100) : 0;
-
             document.getElementById('soldCostDetail').innerText = currentTotalBreakdown.soldCost.toFixed(2) + " د.ل";
-            document.getElementById('netProfitDetail').innerText = netProfit.toFixed(2) + " د.ل";
-            document.getElementById('profitPercentDetail').innerText = profitPercent.toFixed(2) + "%";
+            document.getElementById('netProfitDetail').innerText = currentTotalBreakdown.netProfit.toFixed(2) + " د.ل";
         }
     }
 
@@ -938,7 +1017,6 @@
     async function fetchSalesData() {
         if (!currentStoreId) return;
 
-        // إعادة التحقق من كلمة المرور وحالة الحساب عند كل جلب بيانات
         const savedSession = localStorage.getItem('admin_session');
         let fallbackPass = "";
         if (savedSession) {
@@ -1051,7 +1129,6 @@
             };
 
             currentTotalBreakdown = {
-                grandTotal: grandTotal,
                 soldCost: soldItemsCost,
                 netProfit: sumNetProfit
             };
@@ -1142,12 +1219,23 @@
 
                     html += `
                         <div class="item-card" onclick="openItemModalForList(searchedItemsList, ${idx})">
-                            <div class="item-name">${item.item_name}</div>
-                            <div style="font-size: 11px; color: var(--text-muted);">الباركود: ${item.barcode || 'بدون باركود'}</div>
+                            <div class="item-card-header">
+                                <div class="item-name">${item.item_name}</div>
+                                <span class="item-barcode-pill">${item.barcode || 'بدون باركود'}</span>
+                            </div>
                             <div class="item-details">
-                                <div><span>سعر الشراء</span><b>${buyTxt}</b></div>
-                                <div><span>سعر البيع</span><b style="color: #4ade80;">${saleTxt}</b></div>
-                                <div><span>الكمية المتوفرة</span><b style="color: #38bdf8;">${qtyTxt}</b></div>
+                                <div class="item-mini-box mini-sale">
+                                    <span>🏷️ سعر البيع</span>
+                                    <b style="color: #4ade80;">${saleTxt}</b>
+                                </div>
+                                <div class="item-mini-box mini-buy">
+                                    <span>🛒 سعر الشراء</span>
+                                    <b style="color: #fb923c;">${buyTxt}</b>
+                                </div>
+                                <div class="item-mini-box mini-qty">
+                                    <span>📦 الكمية المتوفرة</span>
+                                    <b style="color: #38bdf8;">${qtyTxt}</b>
+                                </div>
                             </div>
                         </div>
                     `;
