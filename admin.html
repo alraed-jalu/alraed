@@ -286,15 +286,15 @@
         }
         .modal-content {
             background-color: var(--container-bg);
-            margin: 18% auto;
+            margin: 15% auto;
             padding: 20px;
             border-radius: 14px;
-            width: 85%;
-            max-width: 360px;
+            width: 88%;
+            max-width: 400px;
             border: 1px solid var(--border-color);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
             text-align: right;
-            max-height: 65vh;
+            max-height: 75vh;
             overflow-y: auto;
         }
         .modal-header {
@@ -313,12 +313,80 @@
         .bank-details-list li {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             padding: 11px 0;
             border-bottom: 1px solid var(--border-color);
             font-size: 14px;
             font-weight: 500;
         }
         .bank-details-list li:last-child { border-bottom: none; }
+
+        /* خانات النافذة المنبثقة لتفاصيل الصنف / المادة */
+        .modal-item-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #38bdf8;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .modal-item-barcode {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .modal-item-boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .modal-field-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+        .modal-field-label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .modal-field-value {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .modal-nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+        .modal-nav-btn {
+            background: var(--input-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .modal-nav-btn:hover:not(:disabled) {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+        .modal-nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
 
         .search-section { margin-top: 22px; border-top: 2px solid var(--border-color); padding-top: 18px; }
 
@@ -349,6 +417,11 @@
             flex-direction: column;
             gap: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+        .item-card:hover {
+            border-color: #38bdf8;
         }
 
         .item-name { font-size: 15px; font-weight: 800; color: #38bdf8; }
@@ -494,7 +567,7 @@
     </div>
 </div>
 
-<!-- النافذة المنبثقة لتفاصيل إجمالي المبيعات (التكلفة والربح) -->
+<!-- النافذة المنبثقة لتفاصيل إجمالي المبيعات (التكلفة والربح ونسبة الربح المئوية) -->
 <div id="totalModal" class="modal" onclick="handleModalClick(event, 'totalModal')">
     <div class="modal-content">
         <div class="modal-header">
@@ -504,7 +577,41 @@
         <ul class="bank-details-list">
             <li><span>📦 تكلفة المواد المباعة:</span> <strong id="soldCostDetail" style="color: #fb923c;">0.00 د.ل</strong></li>
             <li><span>📈 قيمة الربح:</span> <strong id="netProfitDetail" style="color: #22c55e;">0.00 د.ل</strong></li>
+            <li><span>📊 نسبة الربح المئوية:</span> <strong id="profitPercentDetail" style="color: #38bdf8;">0.00%</strong></li>
         </ul>
+    </div>
+</div>
+
+<!-- النافذة المنبثقة لنتيجة البحث عن المواد أو الصنف -->
+<div id="itemModal" class="modal" onclick="handleModalClick(event, 'itemModal')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>📦 بيانات الصنف / المادة</h3>
+            <button class="close-btn" onclick="toggleItemModal(false)">&times;</button>
+        </div>
+        <div class="modal-item-title" id="modalItemName">--</div>
+        <div class="modal-item-barcode" id="modalItemBarcode">الباركود: --</div>
+
+        <div class="modal-item-boxes">
+            <div class="modal-field-box">
+                <span class="modal-field-label">🏷️ سعر البيع</span>
+                <span class="modal-field-value" id="modalSalePrice" style="color: #4ade80;">0.00 د.ل</span>
+            </div>
+            <div class="modal-field-box">
+                <span class="modal-field-label">🛒 سعر الشراء</span>
+                <span class="modal-field-value" id="modalBuyPrice" style="color: #fb923c;">0.00 د.ل</span>
+            </div>
+            <div class="modal-field-box">
+                <span class="modal-field-label">📦 الكمية المتوفرة</span>
+                <span class="modal-field-value" id="modalAvailableQty" style="color: #38bdf8;">0 قطعة</span>
+            </div>
+        </div>
+
+        <div id="modalNavControls" class="modal-nav-bar" style="display: none;">
+            <button class="modal-nav-btn" id="modalPrevBtn" onclick="navigateModalItem(-1)">السابق</button>
+            <span id="modalItemCounter" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">1 / 1</span>
+            <button class="modal-nav-btn" id="modalNextBtn" onclick="navigateModalItem(1)">التالي</button>
+        </div>
     </div>
 </div>
 
@@ -519,7 +626,10 @@
 
     let currentCashBreakdown = { cashSales: 0, multiSpecial: 0 };
     let currentBankBreakdown = { mobi: 0, card: 0, yesser: 0, edfaq: 0, multiGeneral: 0 };
-    let currentTotalBreakdown = { soldCost: 0, netProfit: 0 };
+    let currentTotalBreakdown = { grandTotal: 0, soldCost: 0, netProfit: 0 };
+
+    let searchedItemsList = [];
+    let currentSearchedItemIdx = 0;
 
     function getLocalDateString(dateObj = new Date()) {
         const tzOffsetMs = dateObj.getTimezoneOffset() * 60000;
@@ -686,9 +796,61 @@
         const modal = document.getElementById('totalModal');
         modal.style.display = show ? 'block' : 'none';
         if (show) {
+            const grandTotal = Number(currentTotalBreakdown.grandTotal || 0);
+            const netProfit = Number(currentTotalBreakdown.netProfit || 0);
+            const profitPercent = grandTotal > 0 ? ((netProfit / grandTotal) * 100) : 0;
+
             document.getElementById('soldCostDetail').innerText = currentTotalBreakdown.soldCost.toFixed(2) + " د.ل";
-            document.getElementById('netProfitDetail').innerText = currentTotalBreakdown.netProfit.toFixed(2) + " د.ل";
+            document.getElementById('netProfitDetail').innerText = netProfit.toFixed(2) + " د.ل";
+            document.getElementById('profitPercentDetail').innerText = profitPercent.toFixed(2) + "%";
         }
+    }
+
+    function toggleItemModal(show) {
+        const modal = document.getElementById('itemModal');
+        modal.style.display = show ? 'block' : 'none';
+    }
+
+    function renderModalItem(index) {
+        if (!searchedItemsList || searchedItemsList.length === 0) return;
+        currentSearchedItemIdx = Math.max(0, Math.min(index, searchedItemsList.length - 1));
+        const item = searchedItemsList[currentSearchedItemIdx];
+
+        document.getElementById('modalItemName').innerText = item.item_name || "صنف بدون اسم";
+        document.getElementById('modalItemBarcode').innerText = `الباركود: ${item.barcode || 'بدون باركود'}`;
+
+        document.getElementById('modalSalePrice').innerText = isValuesMasked
+            ? "****"
+            : `${Number(item.sale_price || 0).toFixed(2)} د.ل`;
+
+        document.getElementById('modalBuyPrice').innerText = isValuesMasked
+            ? "****"
+            : `${Number(item.buy_price || 0).toFixed(2)} د.ل`;
+
+        document.getElementById('modalAvailableQty').innerText = isValuesMasked
+            ? "****"
+            : `${item.available_qty ?? 0} قطعة`;
+
+        const navControls = document.getElementById('modalNavControls');
+        if (searchedItemsList.length > 1) {
+            navControls.style.display = 'flex';
+            document.getElementById('modalItemCounter').innerText = `${currentSearchedItemIdx + 1} / ${searchedItemsList.length}`;
+            document.getElementById('modalPrevBtn').disabled = currentSearchedItemIdx === 0;
+            document.getElementById('modalNextBtn').disabled = currentSearchedItemIdx === searchedItemsList.length - 1;
+        } else {
+            navControls.style.display = 'none';
+        }
+    }
+
+    function openItemModalForList(items, startIndex = 0) {
+        if (!items || items.length === 0) return;
+        searchedItemsList = items;
+        renderModalItem(startIndex);
+        toggleItemModal(true);
+    }
+
+    function navigateModalItem(step) {
+        renderModalItem(currentSearchedItemIdx + step);
     }
 
     function handleModalClick(event, modalId) {
@@ -696,6 +858,7 @@
             if (modalId === 'cashModal') toggleCashModal(false);
             if (modalId === 'bankModal') toggleBankModal(false);
             if (modalId === 'totalModal') toggleTotalModal(false);
+            if (modalId === 'itemModal') toggleItemModal(false);
         }
     }
 
@@ -888,6 +1051,7 @@
             };
 
             currentTotalBreakdown = {
+                grandTotal: grandTotal,
                 soldCost: soldItemsCost,
                 netProfit: sumNetProfit
             };
@@ -967,14 +1131,17 @@
             loadingIndicator.style.display = 'none';
 
             if (items && items.length > 0) {
+                searchedItemsList = items;
+                openItemModalForList(items, 0);
+
                 let html = '';
-                items.forEach(item => {
+                items.forEach((item, idx) => {
                     const buyTxt = isValuesMasked ? "****" : `${Number(item.buy_price || 0).toFixed(2)} د.ل`;
                     const saleTxt = isValuesMasked ? "****" : `${Number(item.sale_price || 0).toFixed(2)} د.ل`;
                     const qtyTxt = isValuesMasked ? "****" : `${item.available_qty} قطعة`;
 
                     html += `
-                        <div class="item-card">
+                        <div class="item-card" onclick="openItemModalForList(searchedItemsList, ${idx})">
                             <div class="item-name">${item.item_name}</div>
                             <div style="font-size: 11px; color: var(--text-muted);">الباركود: ${item.barcode || 'بدون باركود'}</div>
                             <div class="item-details">
@@ -987,6 +1154,7 @@
                 });
                 resultsContainer.innerHTML = html;
             } else {
+                searchedItemsList = [];
                 resultsContainer.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 13px; padding: 12px;">لم يتم العثور على مواد مطابقة.</div>';
             }
         } catch (err) {
