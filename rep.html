@@ -33,12 +33,12 @@
       margin: 0;
       background-color: var(--bg);
       color: var(--text);
-      padding: 20px 14px 50px;
-      line-height: 1.6;
+      padding: 14px 12px 35px;
+      line-height: 1.45;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
@@ -46,40 +46,34 @@
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       justify-content: space-between;
       align-items: center;
       background: var(--card);
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding: 8px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 18px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
     }
 
     .btn {
       border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: 0.2s;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
+    .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #1d4ed8; }
 
-    .btn-dark {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-dark { background: var(--primary); color: #fff; }
     .btn-dark:hover { background: #334155; }
 
     .btn-light {
@@ -92,18 +86,18 @@
     /* بطاقة التقرير الرئيسية */
     .report-card {
       background: var(--card);
-      border-radius: 20px;
-      padding: 28px 24px;
+      border-radius: 16px;
+      padding: 20px 18px;
       border: 1px solid var(--border);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
     }
 
     /* رأس التقرير */
     .report-header {
       text-align: center;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 18px;
-      margin-bottom: 24px;
+      border-bottom: 1.5px solid #f1f5f9;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .report-badge {
@@ -111,101 +105,119 @@
       background: #eff6ff;
       color: var(--accent);
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 4px 14px;
+      font-size: 0.78rem;
+      padding: 2px 12px;
       border-radius: 99px;
       margin-bottom: 8px;
+    }
+
+    .store-input-group {
+      margin: 4px auto 10px;
+      max-width: 380px;
     }
 
     .store-title-input {
       width: 100%;
       text-align: center;
-      font-size: 1.55rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--primary);
-      border: 1px dashed transparent;
-      background: transparent;
-      padding: 4px;
-      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+    .store-title-input::placeholder {
+      color: #94a3b8;
+      font-weight: 600;
+      font-size: 1rem;
     }
     .store-title-input:focus {
       outline: none;
       border-color: var(--accent);
-      background: #f8fafc;
+      background: #fff;
+    }
+
+    .store-title-display {
+      display: none;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 2px 0 8px;
     }
 
     .period-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-top: 8px;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.85rem;
     }
 
     select, .text-inline {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.92rem;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--text);
       background: #f8fafc;
     }
 
-    /* شبكة البنود الخمسة */
+    /* شبكة البنود المصغرة والمنسقة */
     .items-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 9px;
     }
 
     .item-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 18px;
-      border-radius: 14px;
+      padding: 10px 14px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: #fafafa;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .item-info {
       flex: 1;
-      min-width: 200px;
+      min-width: 0;
     }
 
     .item-title {
-      font-size: 1.08rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--primary);
       margin: 0;
     }
 
     .item-desc {
-      font-size: 0.84rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin: 2px 0 0;
+      margin: 1px 0 0;
     }
 
     .item-value-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .num-input {
-      width: 170px;
+      width: 135px;
       text-align: left;
       direction: ltr;
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      padding: 8px 12px;
-      border-radius: 10px;
+      padding: 5px 10px;
+      border-radius: 8px;
       border: 1.5px solid #cbd5e1;
       background: #fff;
       color: var(--primary);
@@ -218,326 +230,5 @@
     .currency {
       font-weight: 700;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.82rem;
     }
-
-    /* تمييز الأرباح والمصروفات والبضاعة الحالية */
-    .box-sales {
-      background: #f8fafc;
-      border-right: 5px solid var(--accent);
-    }
-
-    .box-expenses {
-      background: var(--red-bg);
-      border-color: #fecaca;
-      border-right: 5px solid var(--red);
-    }
-    .box-expenses .item-title { color: #991b1b; }
-
-    .box-profit {
-      background: var(--green-bg);
-      border-color: #a7f3d0;
-      border-right: 5px solid var(--green);
-    }
-    .box-profit .item-title { color: #065f46; }
-    .box-profit .num-input { color: #059669; border-color: #6ee7b7; }
-
-    .box-stock-now {
-      background: var(--amber-bg);
-      border-color: #fde68a;
-      border-right: 5px solid var(--amber);
-    }
-    .box-stock-now .item-title { color: #92400e; }
-
-    /* ملاحظة المحاسب */
-    .note-section {
-      margin-top: 22px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .note-label {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--primary);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      resize: vertical;
-      min-height: 70px;
-      background: #fff;
-      color: var(--text);
-    }
-    textarea:focus { outline: none; border-color: var(--accent); }
-
-    .report-footer {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: var(--muted);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* وضع العرض النهائي للمدير (إخفاء مربعات الإدخال) */
-    .display-val {
-      display: none;
-      font-size: 1.35rem;
-      font-weight: 800;
-      direction: ltr;
-    }
-    .box-profit .display-val { color: var(--green); }
-    .box-expenses .display-val { color: var(--red); }
-
-    .display-text {
-      display: none;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    body.preview-mode .num-input,
-    body.preview-mode select,
-    body.preview-mode .text-inline,
-    body.preview-mode textarea {
-      display: none !important;
-    }
-
-    body.preview-mode .display-val,
-    body.preview-mode .display-text {
-      display: inline-block !important;
-    }
-
-    body.preview-mode .store-title-input {
-      pointer-events: none;
-    }
-
-    #notePreview {
-      display: none;
-      white-space: pre-line;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    body.preview-mode #notePreview {
-      display: block;
-    }
-
-    @media print {
-      body { background: #fff; padding: 0; }
-      .toolbar { display: none !important; }
-      .report-card { box-shadow: none; border: none; padding: 10px; }
-      .num-input, select, .text-inline, textarea { display: none !important; }
-      .display-val, .display-text { display: inline-block !important; }
-      #notePreview { display: block !important; }
-    }
-  </style>
-</head>
-<body>
-
-<div class="container">
-  <!-- أزرار التحكم -->
-  <div class="toolbar">
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button class="btn btn-primary" id="togglePreviewBtn" onclick="togglePreview()">👁️ معاينة التقرير للإرسال</button>
-      <button class="btn btn-dark" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-    </div>
-    <button class="btn btn-light" onclick="clearAll()">🗑️ تصفير الأرقام</button>
-  </div>
-
-  <!-- بطاقة التقرير -->
-  <div class="report-card">
-    <div class="report-header">
-      <div class="report-badge" id="badgeType">ملخص التقرير السنوي</div>
-      <input type="text" class="store-title-input" id="storeName" value="تقرير أداء محل الملابس" oninput="saveData()" />
-      
-      <div class="period-row">
-        <span>نوع الفترة:</span>
-        <select id="periodType" onchange="updatePeriodLabel(); saveData();">
-          <option value="سنوي" selected>تقرير سنوي</option>
-          <option value="شهري">تقرير شهري</option>
-        </select>
-        <span class="display-text" id="periodTypeText">تقرير سنوي</span>
-
-        <span>|</span>
-
-        <span>الفترة:</span>
-        <input type="text" class="text-inline" id="periodDetail" value="سنة كاملة (2026)" oninput="syncTexts(); saveData();" />
-        <span class="display-text" id="periodDetailText">سنة كاملة (2026)</span>
-      </div>
-    </div>
-
-    <!-- البنود الخمسة المباشرة -->
-    <div class="items-list">
-
-      <!-- 1. قيمة البضاعة عند البدء -->
-      <div class="item-box">
-        <div class="item-info">
-          <h3 class="item-title">1. قيمة وتكلفة البضاعة عند البدء</h3>
-          <p class="item-desc">رأس مال البضاعة الموجود في بداية الفترة</p>
-        </div>
-        <div class="item-value-wrap">
-          <input type="number" class="num-input" id="startStock" placeholder="0" oninput="syncValues(); saveData();" />
-          <span class="display-val" id="startStockText">0</span>
-          <span class="currency">د.ل</span>
-        </div>
-      </div>
-
-      <!-- 2. قيمة المبيعات -->
-      <div class="item-box box-sales">
-        <div class="item-info">
-          <h3 class="item-title">2. إجمالي قيمة المبيعات</h3>
-          <p class="item-desc">مجموع ما تم بيعه للزبائن خلال الفترة</p>
-        </div>
-        <div class="item-value-wrap">
-          <input type="number" class="num-input" id="salesVal" placeholder="0" oninput="syncValues(); saveData();" />
-          <span class="display-val" id="salesValText">0</span>
-          <span class="currency">د.ل</span>
-        </div>
-      </div>
-
-      <!-- 3. المصروفات -->
-      <div class="item-box box-expenses">
-        <div class="item-info">
-          <h3 class="item-title">3. إجمالي المصروفات</h3>
-          <p class="item-desc">الإيجار، الرواتب، الكهرباء، وأي مصاريف تشغيلية</p>
-        </div>
-        <div class="item-value-wrap">
-          <input type="number" class="num-input" id="expensesVal" placeholder="0" oninput="syncValues(); saveData();" />
-          <span class="display-val" id="expensesValText">0</span>
-          <span class="currency">د.ل</span>
-        </div>
-      </div>
-
-      <!-- 4. قيمة الأرباح -->
-      <div class="item-box box-profit">
-        <div class="item-info">
-          <h3 class="item-title">4. صافي الأرباح المحققة</h3>
-          <p class="item-desc">الربح الصافي بعد خصم تكلفة البضاعة والمصروفات</p>
-        </div>
-        <div class="item-value-wrap">
-          <input type="number" class="num-input" id="profitVal" placeholder="0" oninput="syncValues(); saveData();" />
-          <span class="display-val" id="profitValText">0</span>
-          <span class="currency">د.ل</span>
-        </div>
-      </div>
-
-      <!-- 5. قيمة البضاعة الآن -->
-      <div class="item-box box-stock-now">
-        <div class="item-info">
-          <h3 class="item-title">5. قيمة البضاعة الموجودة الآن</h3>
-          <p class="item-desc">تكلفة البضاعة المتبقية في المحل والمخزن حالياً</p>
-        </div>
-        <div class="item-value-wrap">
-          <input type="number" class="num-input" id="endStock" placeholder="0" oninput="syncValues(); saveData();" />
-          <span class="display-val" id="endStockText">0</span>
-          <span class="currency">د.ل</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ملاحظة مختصرة -->
-    <div class="note-section">
-      <label class="note-label" for="managerNote">ملاحظة وتوصية المحاسب للمدير:</label>
-      <textarea id="managerNote" placeholder="اكتب هنا سطراً أو سطرين يوضحان خلاصة وضع المحل..." oninput="syncTexts(); saveData();"></textarea>
-      <div id="notePreview"></div>
-    </div>
-
-    <div class="report-footer">
-      <span>إعداد: أحمد — المحاسب</span>
-      <span id="reportDate"></span>
-    </div>
-  </div>
-</div>
-
-<script>
-  const fields = ['startStock', 'salesVal', 'expensesVal', 'profitVal', 'endStock'];
-
-  function formatNum(val) {
-    if (val === '' || val === null || isNaN(val)) return '0';
-    return Number(val).toLocaleString('en-US', { maximumFractionDigits: 2 });
-  }
-
-  function syncValues() {
-    fields.forEach(id => {
-      const val = document.getElementById(id).value;
-      document.getElementById(id + 'Text').textContent = formatNum(val);
-    });
-  }
-
-  function updatePeriodLabel() {
-    const type = document.getElementById('periodType').value;
-    document.getElementById('badgeType').textContent = 'ملخص التقرير ال' + type;
-    document.getElementById('periodTypeText').textContent = 'تقرير ' + type;
-  }
-
-  function syncTexts() {
-    document.getElementById('periodDetailText').textContent = document.getElementById('periodDetail').value;
-    const note = document.getElementById('managerNote').value.trim();
-    document.getElementById('notePreview').textContent = note || 'لا توجد ملاحظات إضافية.';
-  }
-
-  function togglePreview() {
-    syncValues();
-    syncTexts();
-    updatePeriodLabel();
-    const isPreview = document.body.classList.toggle('preview-mode');
-    const btn = document.getElementById('togglePreviewBtn');
-    btn.textContent = isPreview ? '✏️ العودة لتعديل الأرقام' : '👁️ معاينة التقرير للإرسال';
-  }
-
-  function saveData() {
-    const data = {
-      storeName: document.getElementById('storeName').value,
-      periodType: document.getElementById('periodType').value,
-      periodDetail: document.getElementById('periodDetail').value,
-      managerNote: document.getElementById('managerNote').value
-    };
-    fields.forEach(id => data[id] = document.getElementById(id).value);
-    localStorage.setItem('simple_store_report_v1', JSON.stringify(data));
-  }
-
-  function loadData() {
-    const saved = localStorage.getItem('simple_store_report_v1');
-    if (saved) {
-      const data = JSON.parse(saved);
-      if (data.storeName) document.getElementById('storeName').value = data.storeName;
-      if (data.periodType) document.getElementById('periodType').value = data.periodType;
-      if (data.periodDetail) document.getElementById('periodDetail').value = data.periodDetail;
-      if (data.managerNote) document.getElementById('managerNote').value = data.managerNote;
-      fields.forEach(id => {
-        if (data[id] !== undefined) document.getElementById(id).value = data[id];
-      });
-    }
-    updatePeriodLabel();
-    syncValues();
-    syncTexts();
-    const today = new Date();
-    document.getElementById('reportDate').textContent = 'تاريخ التقرير: ' + today.toLocaleDateString('ar-LY');
-  }
-
-  function clearAll() {
-    if (!confirm('هل تريد مسح الأرقام لكتابة تقرير جديد؟')) return;
-    fields.forEach(id => document.getElementById(id).value = '');
-    document.getElementById('managerNote').value = '';
-    syncValues();
-    syncTexts();
-    saveData();
-  }
-
-  window.onload = loadData;
-</script>
-
-</body>
-</html>
