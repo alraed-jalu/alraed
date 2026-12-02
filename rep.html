@@ -232,3 +232,341 @@
       color: var(--muted);
       font-size: 0.82rem;
     }
+
+    /* تمييز الألوان */
+    .box-sales {
+      background: #f8fafc;
+      border-right: 4px solid var(--accent);
+    }
+
+    .box-expenses {
+      background: var(--red-bg);
+      border-color: #fecaca;
+      border-right: 4px solid var(--red);
+    }
+    .box-expenses .item-title { color: #991b1b; }
+
+    .box-profit {
+      background: var(--green-bg);
+      border-color: #a7f3d0;
+      border-right: 4px solid var(--green);
+    }
+    .box-profit .item-title { color: #065f46; }
+    .box-profit .num-input { color: #059669; border-color: #6ee7b7; }
+
+    .box-stock-now {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+      border-right: 4px solid var(--amber);
+    }
+    .box-stock-now .item-title { color: #92400e; }
+
+    /* ملاحظة المحاسب */
+    .note-section {
+      margin-top: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .note-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      resize: vertical;
+      min-height: 54px;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+
+    .report-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* وضع العرض النهائي */
+    .display-val {
+      display: none;
+      font-size: 1.12rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .box-profit .display-val { color: var(--green); }
+    .box-expenses .display-val { color: var(--red); }
+
+    .display-text {
+      display: none;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    body.preview-mode .num-input,
+    body.preview-mode select,
+    body.preview-mode .text-inline,
+    body.preview-mode textarea,
+    body.preview-mode .store-title-input {
+      display: none !important;
+    }
+
+    body.preview-mode .display-val,
+    body.preview-mode .display-text,
+    body.preview-mode .store-title-display {
+      display: inline-block !important;
+    }
+    body.preview-mode .store-title-display {
+      display: block !important;
+    }
+
+    #notePreview {
+      display: none;
+      white-space: pre-line;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+    body.preview-mode #notePreview {
+      display: block;
+    }
+
+    @media (max-width: 440px) {
+      .item-box {
+        padding: 9px 11px;
+      }
+      .num-input {
+        width: 115px;
+        font-size: 0.98rem;
+      }
+      .item-title {
+        font-size: 0.88rem;
+      }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .report-card { box-shadow: none; border: none; padding: 8px; }
+      .num-input, select, .text-inline, textarea, .store-title-input { display: none !important; }
+      .display-val, .display-text { display: inline-block !important; }
+      .store-title-display { display: block !important; }
+      #notePreview { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- أزرار التحكم -->
+  <div class="toolbar">
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="togglePreviewBtn" onclick="togglePreview()">👁️ معاينة للإرسال</button>
+      <button class="btn btn-dark" onclick="window.print()">🖨️ طباعة / PDF</button>
+    </div>
+    <button class="btn btn-light" onclick="clearAll()">🗑️ مسح الكل</button>
+  </div>
+
+  <!-- بطاقة التقرير -->
+  <div class="report-card">
+    <div class="report-header">
+      <div class="report-badge" id="badgeType">ملخص التقرير السنوي</div>
+      
+      <div class="store-input-group">
+        <input type="text" class="store-title-input" id="storeName" placeholder="اكتب اسم المحل هنا..." oninput="syncTexts(); saveData();" />
+        <div class="store-title-display" id="storeNameText">اسم المحل</div>
+      </div>
+      
+      <div class="period-row">
+        <span>النوع:</span>
+        <select id="periodType" onchange="updatePeriodLabel(); saveData();">
+          <option value="سنوي" selected>تقرير سنوي</option>
+          <option value="شهري">تقرير شهري</option>
+        </select>
+        <span class="display-text" id="periodTypeText">تقرير سنوي</span>
+
+        <span>|</span>
+
+        <span>الفترة:</span>
+        <input type="text" class="text-inline" id="periodDetail" value="سنة كاملة (2026)" oninput="syncTexts(); saveData();" />
+        <span class="display-text" id="periodDetailText">سنة كاملة (2026)</span>
+      </div>
+    </div>
+
+    <!-- البنود الخمسة المصغرة -->
+    <div class="items-list">
+
+      <div class="item-box">
+        <div class="item-info">
+          <h3 class="item-title">1. قيمة البضاعة عند البدء</h3>
+          <p class="item-desc">تكلفة البضاعة في بداية الفترة</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="startStock" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="startStockText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+      <div class="item-box box-sales">
+        <div class="item-info">
+          <h3 class="item-title">2. إجمالي قيمة المبيعات</h3>
+          <p class="item-desc">مجموع المبيعات خلال الفترة</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="salesVal" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="salesValText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+      <div class="item-box box-expenses">
+        <div class="item-info">
+          <h3 class="item-title">3. إجمالي المصروفات</h3>
+          <p class="item-desc">الإيجار، الرواتب، والمصاريف التشغيلية</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="expensesVal" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="expensesValText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+      <div class="item-box box-profit">
+        <div class="item-info">
+          <h3 class="item-title">4. صافي الأرباح المحققة</h3>
+          <p class="item-desc">الربح الصافي بعد التكلفة والمصروفات</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="profitVal" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="profitValText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+      <div class="item-box box-stock-now">
+        <div class="item-info">
+          <h3 class="item-title">5. قيمة البضاعة الآن</h3>
+          <p class="item-desc">تكلفة البضاعة المتبقية حالياً</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="endStock" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="endStockText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ملاحظة مختصرة -->
+    <div class="note-section">
+      <label class="note-label" for="managerNote">ملاحظة المحاسب للمدير:</label>
+      <textarea id="managerNote" placeholder="اكتب ملاحظتك المختصرة هنا..." oninput="syncTexts(); saveData();"></textarea>
+      <div id="notePreview"></div>
+    </div>
+
+    <div class="report-footer">
+      <span>إعداد: أحمد — المحاسب</span>
+      <span id="reportDate"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const fields = ['startStock', 'salesVal', 'expensesVal', 'profitVal', 'endStock'];
+
+  function formatNum(val) {
+    if (val === '' || val === null || isNaN(val)) return '0';
+    return Number(val).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  function syncValues() {
+    fields.forEach(id => {
+      const val = document.getElementById(id).value;
+      document.getElementById(id + 'Text').textContent = formatNum(val);
+    });
+  }
+
+  function updatePeriodLabel() {
+    const type = document.getElementById('periodType').value;
+    document.getElementById('badgeType').textContent = 'ملخص التقرير ال' + type;
+    document.getElementById('periodTypeText').textContent = 'تقرير ' + type;
+  }
+
+  function syncTexts() {
+    const store = document.getElementById('storeName').value.trim();
+    document.getElementById('storeNameText').textContent = store || 'تقرير أداء المحل';
+    document.getElementById('periodDetailText').textContent = document.getElementById('periodDetail').value;
+    const note = document.getElementById('managerNote').value.trim();
+    document.getElementById('notePreview').textContent = note || 'لا توجد ملاحظات إضافية.';
+  }
+
+  function togglePreview() {
+    syncValues();
+    syncTexts();
+    updatePeriodLabel();
+    const isPreview = document.body.classList.toggle('preview-mode');
+    const btn = document.getElementById('togglePreviewBtn');
+    btn.textContent = isPreview ? '✏️ تعديل الأرقام' : '👁️ معاينة للإرسال';
+  }
+
+  function saveData() {
+    const data = {
+      storeName: document.getElementById('storeName').value,
+      periodType: document.getElementById('periodType').value,
+      periodDetail: document.getElementById('periodDetail').value,
+      managerNote: document.getElementById('managerNote').value
+    };
+    fields.forEach(id => data[id] = document.getElementById(id).value);
+    localStorage.setItem('simple_store_report_v2', JSON.stringify(data));
+  }
+
+  function loadData() {
+    const saved = localStorage.getItem('simple_store_report_v2');
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data.storeName !== undefined) document.getElementById('storeName').value = data.storeName;
+      if (data.periodType) document.getElementById('periodType').value = data.periodType;
+      if (data.periodDetail) document.getElementById('periodDetail').value = data.periodDetail;
+      if (data.managerNote) document.getElementById('managerNote').value = data.managerNote;
+      fields.forEach(id => {
+        if (data[id] !== undefined) document.getElementById(id).value = data[id];
+      });
+    }
+    updatePeriodLabel();
+    syncValues();
+    syncTexts();
+    const today = new Date();
+    document.getElementById('reportDate').textContent = 'التاريخ: ' + today.toLocaleDateString('ar-LY');
+  }
+
+  function clearAll() {
+    if (!confirm('هل تريد مسح الاسم والأرقام لكتابة تقرير لمحل جديد؟')) return;
+    document.getElementById('storeName').value = '';
+    fields.forEach(id => document.getElementById(id).value = '');
+    document.getElementById('managerNote').value = '';
+    syncValues();
+    syncTexts();
+    saveData();
+  }
+
+  window.onload = loadData;
+</script>
+
+</body>
+</html>
