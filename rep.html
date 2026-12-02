@@ -409,4 +409,135 @@
       <!-- 3. المصروفات -->
       <div class="item-box box-expenses">
         <div class="item-info">
-          <h3
+          <h3 class="item-title">3. إجمالي المصروفات</h3>
+          <p class="item-desc">الإيجار، الرواتب، الكهرباء، وأي مصاريف تشغيلية</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="expensesVal" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="expensesValText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+      <!-- 4. قيمة الأرباح -->
+      <div class="item-box box-profit">
+        <div class="item-info">
+          <h3 class="item-title">4. صافي الأرباح المحققة</h3>
+          <p class="item-desc">الربح الصافي بعد خصم تكلفة البضاعة والمصروفات</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="profitVal" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="profitValText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+      <!-- 5. قيمة البضاعة الآن -->
+      <div class="item-box box-stock-now">
+        <div class="item-info">
+          <h3 class="item-title">5. قيمة البضاعة الموجودة الآن</h3>
+          <p class="item-desc">تكلفة البضاعة المتبقية في المحل والمخزن حالياً</p>
+        </div>
+        <div class="item-value-wrap">
+          <input type="number" class="num-input" id="endStock" placeholder="0" oninput="syncValues(); saveData();" />
+          <span class="display-val" id="endStockText">0</span>
+          <span class="currency">د.ل</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ملاحظة مختصرة -->
+    <div class="note-section">
+      <label class="note-label" for="managerNote">ملاحظة وتوصية المحاسب للمدير:</label>
+      <textarea id="managerNote" placeholder="اكتب هنا سطراً أو سطرين يوضحان خلاصة وضع المحل..." oninput="syncTexts(); saveData();"></textarea>
+      <div id="notePreview"></div>
+    </div>
+
+    <div class="report-footer">
+      <span>إعداد: أحمد — المحاسب</span>
+      <span id="reportDate"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const fields = ['startStock', 'salesVal', 'expensesVal', 'profitVal', 'endStock'];
+
+  function formatNum(val) {
+    if (val === '' || val === null || isNaN(val)) return '0';
+    return Number(val).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  function syncValues() {
+    fields.forEach(id => {
+      const val = document.getElementById(id).value;
+      document.getElementById(id + 'Text').textContent = formatNum(val);
+    });
+  }
+
+  function updatePeriodLabel() {
+    const type = document.getElementById('periodType').value;
+    document.getElementById('badgeType').textContent = 'ملخص التقرير ال' + type;
+    document.getElementById('periodTypeText').textContent = 'تقرير ' + type;
+  }
+
+  function syncTexts() {
+    document.getElementById('periodDetailText').textContent = document.getElementById('periodDetail').value;
+    const note = document.getElementById('managerNote').value.trim();
+    document.getElementById('notePreview').textContent = note || 'لا توجد ملاحظات إضافية.';
+  }
+
+  function togglePreview() {
+    syncValues();
+    syncTexts();
+    updatePeriodLabel();
+    const isPreview = document.body.classList.toggle('preview-mode');
+    const btn = document.getElementById('togglePreviewBtn');
+    btn.textContent = isPreview ? '✏️ العودة لتعديل الأرقام' : '👁️ معاينة التقرير للإرسال';
+  }
+
+  function saveData() {
+    const data = {
+      storeName: document.getElementById('storeName').value,
+      periodType: document.getElementById('periodType').value,
+      periodDetail: document.getElementById('periodDetail').value,
+      managerNote: document.getElementById('managerNote').value
+    };
+    fields.forEach(id => data[id] = document.getElementById(id).value);
+    localStorage.setItem('simple_store_report_v1', JSON.stringify(data));
+  }
+
+  function loadData() {
+    const saved = localStorage.getItem('simple_store_report_v1');
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data.storeName) document.getElementById('storeName').value = data.storeName;
+      if (data.periodType) document.getElementById('periodType').value = data.periodType;
+      if (data.periodDetail) document.getElementById('periodDetail').value = data.periodDetail;
+      if (data.managerNote) document.getElementById('managerNote').value = data.managerNote;
+      fields.forEach(id => {
+        if (data[id] !== undefined) document.getElementById(id).value = data[id];
+      });
+    }
+    updatePeriodLabel();
+    syncValues();
+    syncTexts();
+    const today = new Date();
+    document.getElementById('reportDate').textContent = 'تاريخ التقرير: ' + today.toLocaleDateString('ar-LY');
+  }
+
+  function clearAll() {
+    if (!confirm('هل تريد مسح الأرقام لكتابة تقرير جديد؟')) return;
+    fields.forEach(id => document.getElementById(id).value = '');
+    document.getElementById('managerNote').value = '';
+    syncValues();
+    syncTexts();
+    saveData();
+  }
+
+  window.onload = loadData;
+</script>
+
+</body>
+</html>
