@@ -286,7 +286,7 @@
         }
         .modal-content {
             background-color: var(--container-bg);
-            margin: 14% auto;
+            margin: 10% auto;
             padding: 22px;
             border-radius: 16px;
             width: 90%;
@@ -294,7 +294,7 @@
             border: 1px solid var(--border-color);
             box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.4);
             text-align: right;
-            max-height: 78vh;
+            max-height: 85vh;
             overflow-y: auto;
         }
         .modal-header {
@@ -327,7 +327,7 @@
             border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 12px;
             padding: 12px 14px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             text-align: center;
         }
         .modal-item-title {
@@ -351,7 +351,7 @@
         .modal-item-boxes {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
             margin-bottom: 12px;
         }
         .modal-field-box {
@@ -359,7 +359,7 @@
             justify-content: space-between;
             align-items: center;
             border-radius: 12px;
-            padding: 13px 16px;
+            padding: 12px 16px;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             cursor: default;
         }
@@ -378,6 +378,12 @@
             border-right: 6px solid #fb923c;
             box-shadow: 0 4px 12px rgba(251, 146, 60, 0.12);
         }
+        .modal-field-box.box-markup {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(126, 34, 206, 0.08));
+            border: 1.5px solid rgba(168, 85, 247, 0.45);
+            border-right: 6px solid #a855f7;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.12);
+        }
         .modal-field-box.box-qty {
             background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(2, 132, 199, 0.08));
             border: 1.5px solid rgba(56, 189, 248, 0.45);
@@ -393,10 +399,62 @@
             gap: 6px;
         }
         .modal-field-value {
-            font-size: 18px;
+            font-size: 17.5px;
             font-weight: 900;
             letter-spacing: -0.3px;
         }
+
+        /* صندوق ملاحظة حركة البيع في النافذة المنبثقة */
+        .movement-note-box {
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: transform 0.2s ease;
+        }
+        .movement-note-box:hover {
+            transform: translateY(-1px);
+        }
+        .movement-note-title {
+            font-size: 13.5px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .movement-note-desc {
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0.9;
+            line-height: 1.45;
+        }
+        .mov-fast {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.08));
+            border: 1.5px solid rgba(16, 185, 129, 0.45);
+            border-right: 6px solid #10b981;
+            color: #10b981;
+        }
+        .mov-medium {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.08));
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            border-right: 6px solid #f59e0b;
+            color: #f59e0b;
+        }
+        .mov-slow {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(220, 38, 38, 0.08));
+            border: 1.5px solid rgba(239, 68, 68, 0.45);
+            border-right: 6px solid #ef4444;
+            color: #ef4444;
+        }
+        .mov-out {
+            background: linear-gradient(135deg, rgba(148, 163, 184, 0.18), rgba(100, 116, 139, 0.08));
+            border: 1.5px solid rgba(148, 163, 184, 0.45);
+            border-right: 6px solid #94a3b8;
+            color: var(--text-muted);
+        }
+
         .modal-nav-bar {
             display: flex;
             justify-content: space-between;
@@ -447,7 +505,7 @@
 
         #reader { width: 100%; max-width: 350px; margin: 0 auto 12px auto; border-radius: 12px; overflow: hidden; display: none; border: 2px solid #38bdf8; }
 
-        .items-results { display: flex; flex-direction: column; gap: 12px; max-height: 360px; overflow-y: auto; }
+        .items-results { display: flex; flex-direction: column; gap: 12px; max-height: 380px; overflow-y: auto; }
 
         .item-card {
             background: var(--card-bg);
@@ -487,12 +545,17 @@
 
         .item-details {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
             text-align: center;
         }
+        @media (max-width: 480px) {
+            .item-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
         .item-mini-box {
-            padding: 9px 6px;
+            padding: 8px 5px;
             border-radius: 9px;
             transition: transform 0.18s ease;
         }
@@ -507,6 +570,10 @@
             background: rgba(251, 146, 60, 0.14);
             border: 1px solid rgba(251, 146, 60, 0.35);
         }
+        .item-mini-box.mini-markup {
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+        }
         .item-mini-box.mini-qty {
             background: rgba(56, 189, 248, 0.14);
             border: 1px solid rgba(56, 189, 248, 0.35);
@@ -514,15 +581,25 @@
         .item-mini-box span {
             color: var(--text-color);
             opacity: 0.85;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             display: block;
         }
         .item-mini-box b {
             display: block;
             margin-top: 4px;
-            font-size: 14.5px;
+            font-size: 13.5px;
             font-weight: 900;
+        }
+
+        .item-card-movement-pill {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .hidden { display: none; }
@@ -652,7 +729,7 @@
     </div>
 </div>
 
-<!-- النافذة المنبثقة لتفاصيل إجمالي المبيعات (التكلفة والربح فقط بدون نسبة الهامش) -->
+<!-- النافذة المنبثقة لتفاصيل إجمالي المبيعات (التكلفة والربح) -->
 <div id="totalModal" class="modal" onclick="handleModalClick(event, 'totalModal')">
     <div class="modal-content">
         <div class="modal-header">
@@ -688,10 +765,20 @@
                 <span class="modal-field-label">🛒 سعر الشراء</span>
                 <span class="modal-field-value" id="modalBuyPrice" style="color: #fb923c;">0.00 د.ل</span>
             </div>
+            <div class="modal-field-box box-markup">
+                <span class="modal-field-label">📈 نسبة الزيادة</span>
+                <span class="modal-field-value" id="modalMarkupPercent" style="color: #c084fc;">0.00%</span>
+            </div>
             <div class="modal-field-box box-qty">
                 <span class="modal-field-label">📦 الكمية المتوفرة</span>
                 <span class="modal-field-value" id="modalAvailableQty" style="color: #38bdf8;">0 قطعة</span>
             </div>
+        </div>
+
+        <!-- ملاحظة حركة المادة في البيع -->
+        <div id="modalMovementBox" class="movement-note-box mov-medium">
+            <div class="movement-note-title" id="modalMovementTitle">⚖️ حركة البيع: --</div>
+            <div class="movement-note-desc" id="modalMovementDesc">--</div>
         </div>
 
         <div id="modalNavControls" class="modal-nav-bar" style="display: none;">
@@ -729,6 +816,79 @@
             return getLocalDateString(parsedDate);
         }
         return String(rawIsoString).split('T')[0];
+    }
+
+    function calculateMarkupPercent(buyPrice, salePrice) {
+        const buy = Number(buyPrice || 0);
+        const sale = Number(salePrice || 0);
+        if (buy <= 0) return sale > 0 ? "100.00%" : "0.00%";
+        const pct = ((sale - buy) / buy) * 100;
+        return `${pct.toFixed(2)}%`;
+    }
+
+    /**
+     * تقييم حركة المادة في البيع (مؤشر مبدئي يعتمد على حقول المبيعات إن وجدت أو على المخزون وهامش الزيادة)
+     */
+    function evaluateItemMovement(item) {
+        const qty = Number(item.available_qty ?? 0);
+        const buy = Number(item.buy_price ?? 0);
+        const sale = Number(item.sale_price ?? 0);
+        const soldQty = Number(item.sold_qty ?? item.sales_count ?? -1);
+        const markupPct = buy > 0 ? ((sale - buy) / buy) * 100 : 0;
+
+        // 1) في حال توفر حقل مبيعات فعلي من المزامنة مستقبلاً
+        if (soldQty >= 0) {
+            if (soldQty >= 20) {
+                return {
+                    cssClass: "mov-fast",
+                    badgeText: "🔥 مادة مرتفعة الحركة",
+                    desc: `إجمالي المبيعات المسجلة (${soldQty} قطعة) — صنف سريع الدوران ويُنصح بمتابعة توفره باستمرار.`
+                };
+            } else if (soldQty >= 5) {
+                return {
+                    cssClass: "mov-medium",
+                    badgeText: "⚖️ مادة متوسطة الحركة",
+                    desc: `إجمالي المبيعات المسجلة (${soldQty} قطعة) — معدل سحب مستقر ومنتظم.`
+                };
+            } else {
+                return {
+                    cssClass: "mov-slow",
+                    badgeText: "🧊 مادة راكدة / منخفضة البيع",
+                    desc: `إجمالي المبيعات المسجلة (${soldQty} قطعة فقط) — حركة بطيئة، يُنصح بمراجعة السعر أو عمل عرض تنشيطي.`
+                };
+            }
+        }
+
+        // 2) المؤشر المبدئي الحالي بناءً على الكمية المتوفرة وهامش الزيادة
+        if (qty <= 0) {
+            return {
+                cssClass: "mov-out",
+                badgeText: "⚠️ نافد من المخزون (0 قطعة)",
+                desc: "الكمية الحالية صفر — يُرجى مراجعة المنظومة المحلية للتحقق من الطلب وإعادة التوريد."
+            };
+        }
+
+        if (qty <= 4 && markupPct <= 45) {
+            return {
+                cssClass: "mov-fast",
+                badgeText: "🔥 مؤشر: مادة مرتفعة الحركة (قاربت على النفاد)",
+                desc: `المتبقي ${qty} قطع فقط بهامش زيادة معتدل (${markupPct.toFixed(1)}%) — مؤشر على سرعة سحب الصنف.`
+            };
+        }
+
+        if (qty >= 25 || (qty >= 15 && markupPct > 55)) {
+            return {
+                cssClass: "mov-slow",
+                badgeText: "🧊 مؤشر: مادة راكدة / منخفضة البيع",
+                desc: `مخزون مرتفع (${qty} قطعة) مع هامش زيادة (${markupPct.toFixed(1)}%) — يُرجى مقارنتها بحركة الفواتير المحلية لتنشيط بيعها.`
+            };
+        }
+
+        return {
+            cssClass: "mov-medium",
+            badgeText: "⚖️ مؤشر: مادة متوسطة الحركة",
+            desc: `المخزون المتوفر (${qty} قطعة) ضمن النطاق المتوازن بهامش زيادة (${markupPct.toFixed(1)}%).`
+        };
     }
 
     function applyAccountState(storeId, activePassword) {
@@ -906,9 +1066,29 @@
             ? "****"
             : `${Number(item.buy_price || 0).toFixed(2)} د.ل`;
 
+        document.getElementById('modalMarkupPercent').innerText = isValuesMasked
+            ? "****"
+            : calculateMarkupPercent(item.buy_price, item.sale_price);
+
         document.getElementById('modalAvailableQty').innerText = isValuesMasked
             ? "****"
             : `${item.available_qty ?? 0} قطعة`;
+
+        // تحديث صندوق حركة المادة في البيع
+        const movBox = document.getElementById('modalMovementBox');
+        const movTitle = document.getElementById('modalMovementTitle');
+        const movDesc = document.getElementById('modalMovementDesc');
+
+        if (isValuesMasked) {
+            movBox.className = "movement-note-box mov-out";
+            movTitle.innerText = "🔒 حركة البيع: محجوبة";
+            movDesc.innerText = "يرجى تفعيل الحساب لعرض مؤشر حركة الصنف.";
+        } else {
+            const movInfo = evaluateItemMovement(item);
+            movBox.className = `movement-note-box ${movInfo.cssClass}`;
+            movTitle.innerText = movInfo.badgeText;
+            movDesc.innerText = movInfo.desc;
+        }
 
         const navControls = document.getElementById('modalNavControls');
         if (searchedItemsList.length > 1) {
@@ -1215,7 +1395,9 @@
                 items.forEach((item, idx) => {
                     const buyTxt = isValuesMasked ? "****" : `${Number(item.buy_price || 0).toFixed(2)} د.ل`;
                     const saleTxt = isValuesMasked ? "****" : `${Number(item.sale_price || 0).toFixed(2)} د.ل`;
+                    const markupTxt = isValuesMasked ? "****" : calculateMarkupPercent(item.buy_price, item.sale_price);
                     const qtyTxt = isValuesMasked ? "****" : `${item.available_qty} قطعة`;
+                    const movInfo = evaluateItemMovement(item);
 
                     html += `
                         <div class="item-card" onclick="openItemModalForList(searchedItemsList, ${idx})">
@@ -1232,10 +1414,17 @@
                                     <span>🛒 سعر الشراء</span>
                                     <b style="color: #fb923c;">${buyTxt}</b>
                                 </div>
+                                <div class="item-mini-box mini-markup">
+                                    <span>📈 نسبة الزيادة</span>
+                                    <b style="color: #c084fc;">${markupTxt}</b>
+                                </div>
                                 <div class="item-mini-box mini-qty">
                                     <span>📦 الكمية المتوفرة</span>
                                     <b style="color: #38bdf8;">${qtyTxt}</b>
                                 </div>
+                            </div>
+                            <div class="item-card-movement-pill ${movInfo.cssClass}">
+                                <span>${isValuesMasked ? "🔒 حركة البيع: محجوبة" : movInfo.badgeText}</span>
                             </div>
                         </div>
                     `;
