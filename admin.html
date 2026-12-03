@@ -330,12 +330,38 @@
             margin-bottom: 12px;
             text-align: center;
         }
+        .modal-item-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            text-align: right;
+        }
         .modal-item-title {
-            font-size: 18px;
+            font-size: 17.5px;
             font-weight: 900;
             color: var(--text-color);
-            line-height: 1.4;
-            margin-bottom: 6px;
+            line-height: 1.35;
+            flex: 1;
+        }
+        .modal-header-sale-badge {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(22, 163, 74, 0.12));
+            color: #15803d;
+            border: 1.5px solid rgba(22, 163, 74, 0.45);
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-size: 18px;
+            font-weight: 900;
+            white-space: nowrap;
+            line-height: 1.2;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.14);
+        }
+        @media (prefers-color-scheme: dark) {
+            .modal-header-sale-badge {
+                color: #4ade80;
+                border-color: rgba(74, 222, 128, 0.5);
+            }
         }
         .modal-item-barcode {
             display: inline-block;
@@ -752,7 +778,10 @@
         </div>
 
         <div class="modal-item-header-card">
-            <div class="modal-item-title" id="modalItemName">--</div>
+            <div class="modal-item-top-row">
+                <div class="modal-item-title" id="modalItemName">--</div>
+                <span class="modal-header-sale-badge" id="modalHeaderSalePrice">0.00 د.ل</span>
+            </div>
             <div class="modal-item-barcode" id="modalItemBarcode">الباركود: --</div>
         </div>
 
@@ -1055,12 +1084,15 @@
         currentSearchedItemIdx = Math.max(0, Math.min(index, searchedItemsList.length - 1));
         const item = searchedItemsList[currentSearchedItemIdx];
 
-        document.getElementById('modalItemName').innerText = item.item_name || "صنف بدون اسم";
-        document.getElementById('modalItemBarcode').innerText = `الباركود: ${item.barcode || 'بدون باركود'}`;
-
-        document.getElementById('modalSalePrice').innerText = isValuesMasked
+        const saleFormatted = isValuesMasked
             ? "****"
             : `${Number(item.sale_price || 0).toFixed(2)} د.ل`;
+
+        document.getElementById('modalItemName').innerText = item.item_name || "صنف بدون اسم";
+        document.getElementById('modalHeaderSalePrice').innerText = saleFormatted;
+        document.getElementById('modalItemBarcode').innerText = `الباركود: ${item.barcode || 'بدون باركود'}`;
+
+        document.getElementById('modalSalePrice').innerText = saleFormatted;
 
         document.getElementById('modalBuyPrice').innerText = isValuesMasked
             ? "****"
